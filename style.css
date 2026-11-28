@@ -81,6 +81,7 @@ nav a { display: inline-block; padding-block: 0.35rem; text-decoration: none; }
 .text-link { font-size: 0.9rem; }
 
 .section { border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 6rem); }
+.about, .climbing { --forest-photo: url("images/climbing-landscape-web.jpeg"); }
 .section + .section { margin-top: clamp(3rem, 8vw, 7rem); }
 h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
 
@@ -94,7 +95,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.04
   color: var(--ivory);
   background:
     linear-gradient(90deg, rgb(37 37 37 / 90%) 0 44%, rgb(37 37 37 / 10%) 82%),
-    var(--charcoal) url("images/climbing-landscape.jpeg") center 28% / cover no-repeat;
+    var(--charcoal) var(--forest-photo) center 28% / cover no-repeat;
 }
 
 .about h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); margin-bottom: 1.15rem; }
@@ -107,7 +108,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.04
 
 .climbing {
   padding-block: clamp(3rem, 8vw, 8rem);
-  background: var(--sage) url("images/climbing-landscape.jpeg") center 55% / cover no-repeat;
+  background: var(--sage) var(--forest-photo) center 55% / cover no-repeat;
 }
 
 .climbing-card {
@@ -185,11 +186,12 @@ h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.04
     min-height: 15rem;
     background:
       linear-gradient(90deg, rgb(37 37 37 / 88%), rgb(37 37 37 / 65%)),
-      var(--charcoal) url("images/climbing-landscape.jpeg") center 28% / cover no-repeat;
+      var(--charcoal) var(--forest-photo) center 28% / cover no-repeat;
   }
 }
 
 @media (max-width: 44rem) {
+  .about, .climbing { --forest-photo: url("images/climbing-landscape-mobile.jpeg"); }
   .climbing-card { grid-template-columns: minmax(0, 1fr); }
   .climbing-card { width: 88%; }
   .climbing-photo { aspect-ratio: 5 / 4; }
