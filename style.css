@@ -1,0 +1,206 @@
+/* Colors and fonts used throughout the page. */
+:root {
+  --ivory: #f7f5f0;
+  --charcoal: #252525;
+  --sage: #858b7a;
+  --clay: #b98a73;
+  --olive-ink: #4e5747;
+  --line: #d8d4ca;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font: 1rem/1.65 var(--sans);
+}
+
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+a { color: inherit; text-underline-offset: 0.3em; }
+a[href] { transition: color 180ms ease, text-decoration-color 180ms ease; }
+a[href]:hover { color: var(--olive-ink); text-decoration-color: var(--olive-ink); }
+a:focus-visible { outline: 2px solid var(--olive-ink); outline-offset: 5px; }
+
+.wrap { width: min(88%, 72rem); margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--ivory);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+nav, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav { padding-block: 1.1rem; }
+nav a { display: inline-block; padding-block: 0.35rem; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+
+.wordmark { font: 2rem/1 var(--serif); }
+.wordmark span { color: var(--clay); }
+
+.nav-links, .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.75rem, 3vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.hero {
+  padding-block: clamp(1.75rem, 3vw, 3rem);
+}
+
+.hero h1 {
+  font-size: clamp(1.875rem, 4.8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 em { color: var(--olive-ink); }
+.hero-copy p { max-width: 25ch; margin-block: 1rem; font-size: 1.15rem; }
+.text-link { font-size: 0.9rem; }
+
+.section { border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 6rem); }
+.section + .section { margin-top: clamp(3rem, 8vw, 7rem); }
+h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
+
+.about { padding-block: 0; }
+
+.about-panel {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 5 / 2;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, rgb(37 37 37 / 90%) 0 44%, rgb(37 37 37 / 10%) 82%),
+    var(--charcoal) url("images/climbing-landscape.jpeg") center 28% / cover no-repeat;
+}
+
+.about h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); margin-bottom: 1.15rem; }
+.about-copy { padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 5vw, 4.5rem) 0; }
+.about-copy .placeholder-copy { max-width: 62ch; }
+
+.intro { font: 1.85rem/1.2 var(--serif); margin-bottom: 0.7rem; }
+.placeholder-copy { max-width: 42ch; }
+.placeholder-copy + .placeholder-copy { margin-top: 0.85rem; }
+
+.climbing {
+  padding-block: clamp(3rem, 8vw, 8rem);
+  background: var(--sage) url("images/climbing-landscape.jpeg") center 55% / cover no-repeat;
+}
+
+.climbing-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 84%;
+  margin-inline: auto;
+  background: var(--ivory);
+}
+
+.climbing-photo {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.climbing-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+.climbing-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.climbing-copy h2 {
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+}
+
+.climbing-label {
+  margin-bottom: 0.75rem;
+  color: var(--olive-ink);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+
+.contact {
+  margin-bottom: clamp(3rem, 8vw, 7rem);
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--ivory);
+}
+
+.contact-label {
+  margin-bottom: 0.75rem;
+  color: var(--olive-ink);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+
+.contact-description {
+  max-width: 44ch;
+  margin-block: 1rem 1.5rem;
+}
+
+.contact-links { color: var(--olive-ink); }
+.contact-links a[href] { text-decoration: underline; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 56rem) {
+  .section + .section, .contact { margin-block-start: clamp(3rem, 8vw, 4rem); }
+  .contact { margin-block-end: clamp(3rem, 8vw, 4rem); }
+  .about-panel {
+    aspect-ratio: auto;
+    min-height: 15rem;
+    background:
+      linear-gradient(90deg, rgb(37 37 37 / 88%), rgb(37 37 37 / 65%)),
+      var(--charcoal) url("images/climbing-landscape.jpeg") center 28% / cover no-repeat;
+  }
+}
+
+@media (max-width: 44rem) {
+  .climbing-card { grid-template-columns: minmax(0, 1fr); }
+  .climbing-card { width: 88%; }
+  .climbing-photo { aspect-ratio: 5 / 4; }
+}
+
+@media (max-width: 26rem) {
+  nav { flex-wrap: wrap; gap: 0.25rem 1rem; padding-block: 0.65rem; }
+  nav a, .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .contact-links { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href] { transition: none; }
+}
